@@ -1,12 +1,16 @@
-const products = require('../models/products');
+const Product = require('../models/products');
 
 // function pra dar um POSTzera
 const createProduct = async (req, res) => {
     try {
 
-        const { title, director, watched } = req.body;
-
-        if (!title) {
+const {
+    nome,
+    categoria,
+    quantidade,
+    valor_unitario
+} = req.body;
+        if (!nome) {
             return res.status(400).json({
                 success: false,
                 message: 'O nome é obrigatório'

@@ -1,21 +1,12 @@
-const sequelize = require('./src/database/dbConnection');
+require('dotenv').config();
+
 const app = require('./src/app');
+const banco = require('./src/database/dbConnection');
 
-async function start() {
-    try {
-        await sequelize.sync();
+const PORT = 3000;
 
-        console.log('✅ Tabelas sincronizadas');
+banco.setup();
 
-        const PORT = 3000;
-
-        app.listen(PORT, () => {
-            console.log(`🚀 Servidor rodando em http://localhost:${PORT}`);
-        });
-
-    } catch (err) {
-        console.error('❌ Erro ao sincronizar o banco:', err);
-    }
-}
-
-start();
+app.listen(PORT, () => {
+    console.log(`🚀 Servidor rodando na porta ${PORT}`);
+});
