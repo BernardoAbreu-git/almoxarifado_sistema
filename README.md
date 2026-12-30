@@ -1,145 +1,49 @@
 # Sistema de Controle de Almoxarifado
 
-## 📋 Descrição
+Exercício do curso técnico em Desenvolvimento de Sistemas. A proposta era criar uma API para controlar o estoque de materiais de limpeza de uma empresa fictícia, que até então fazia esse controle em planilhas.
 
-Este projeto consiste em uma API para controle de almoxarifado de materiais de limpeza de uma empresa de médio porte do setor industrial.
+É um projeto de estudo e não está completo.
 
-Atualmente, o controle é realizado por meio de planilhas, o que dificulta a manutenção da integridade e consistência das informações. Como primeira etapa da informatização do processo, foi desenvolvido um sistema responsável pelo gerenciamento dos produtos e pelo registro das movimentações de entrada e saída do estoque.
+## O que foi feito
 
-## 🎯 Objetivo
+- Modelagem do banco de dados, com produtos, entradas e saídas
+- Código para cadastrar, listar, buscar, atualizar e excluir produtos
 
-Garantir maior organização, confiabilidade e rastreabilidade no controle dos materiais de limpeza utilizados diariamente pela empresa.
+## O que ficou de fora
 
-## ⚙️ Funcionalidades
+- O registro de entradas e saídas do estoque foi só modelado, não programado.
+- O servidor não inicia na versão atual: o `src/app.js` importa `./routes/systemRoutes`, mas o arquivo de rotas se chama `productRoutes.js`.
 
-- Cadastro de produtos;
-- Consulta de produtos cadastrados;
-- Atualização de informações dos produtos;
-- Exclusão de produtos;
-- Registro de entradas no estoque;
-- Registro de saídas no estoque;
-- Controle da quantidade disponível dos materiais;
-- Histórico de movimentações.
+## Modelagem
 
-## 🏗 Estrutura dos Dados
+Um produto pode ter várias entradas e várias saídas.
 
-### Produto
+![Diagrama do banco de dados](DER.png)
 
-- Nome;
-- Categoria;
-- Quantidade em estoque;
-- Valor unitário.
+## Rotas de produtos
 
-### Entrada
+| Método | Rota | O que faz |
+| --- | --- | --- |
+| GET | `/products` | Lista os produtos |
+| GET | `/products/:id` | Busca um produto |
+| POST | `/products` | Cadastra um produto |
+| PUT | `/products/:id` | Atualiza um produto |
+| DELETE | `/products/:id` | Exclui um produto |
 
-- Data de entrada;
-- Produto relacionado;
-- Quantidade recebida.
+Cada produto tem `nome`, `categoria`, `quantidade` e `valor_unitario`.
 
-### Saída
+## Tecnologias
 
-- Data de saída;
-- Produto relacionado;
-- Quantidade retirada.
+Node.js, Express, Sequelize e MySQL.
 
-## 🛠 Tecnologias Utilizadas
+## Estrutura
 
-- Node.js
-- Express.js
-- Sequelize
-- SQLite (ou MySQL)
-- JavaScript
-
-## 📂 Estrutura do Projeto
-
-```text
-src
-│
-├── controllers
-├── models
-├── routes
-├── database
-├── app.js
-└── server.js
 ```
-
-## 🚀 Como Executar
-
-### Instalar as dependências
-
-```bash
-npm install
+server.js          inicia o servidor
+src/
+  app.js           configuração do Express
+  controllers/     operações de produto
+  database/        conexão com o banco
+  models/          modelo de produto
+  routes/          rotas da API
 ```
-
-### Iniciar o servidor
-
-```bash
-npm start
-```
-
-ou
-
-```bash
-node server.js
-```
-
-## 📌 Endpoints
-
-### Produtos
-
-| Método | Endpoint      | Descrição             |
-| ------ | ------------- | --------------------- |
-| GET    | /products     | Listar produtos       |
-| GET    | /products/:id | Buscar produto por ID |
-| POST   | /products     | Cadastrar produto     |
-| PUT    | /products/:id | Atualizar produto     |
-| DELETE | /products/:id | Remover produto       |
-
-### Entradas
-
-| Método | Endpoint | Descrição         |
-| ------ | -------- | ----------------- |
-| GET    | /entries | Listar entradas   |
-| POST   | /entries | Registrar entrada |
-
-### Saídas
-
-| Método | Endpoint | Descrição       |
-| ------ | -------- | --------------- |
-| GET    | /outputs | Listar saídas   |
-| POST   | /outputs | Registrar saída |
-
-## 🗃 Modelo Entidade-Relacionamento
-
-O sistema é composto por três entidades principais:
-
-### Produto
-
-* id_produto (PK)
-* nome
-* categoria
-* quantidade
-* valor_unitario
-
-### Entrada
-
-* id_entrada (PK)
-* data_entrada
-* quantidade_entrada
-* id_produto (FK)
-
-### Saída
-
-* id_saida (PK)
-* data_saida
-* quantidade_saida
-* id_produto (FK)
-
-Relacionamentos:
-
-* Um produto pode possuir várias entradas.
-* Um produto pode possuir várias saídas.
-
-## 👨‍💻 Desenvolvedor
-
-Projeto desenvolvido como parte da primeira etapa de implantação de um sistema informatizado de controle de almoxarifado para uma empresa do setor industrial, visando assegurar a integridade e a consistência das informações.
