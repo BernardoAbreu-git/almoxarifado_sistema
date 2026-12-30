@@ -1,4 +1,3 @@
-````markdown
 # Sistema de Controle de Almoxarifado
 
 ## 📋 Descrição
@@ -62,7 +61,7 @@ src
 ├── database
 ├── app.js
 └── server.js
-````
+```
 
 ## 🚀 Como Executar
 
@@ -144,6 +143,3 @@ Relacionamentos:
 ## 👨‍💻 Desenvolvedor
 
 Projeto desenvolvido como parte da primeira etapa de implantação de um sistema informatizado de controle de almoxarifado para uma empresa do setor industrial, visando assegurar a integridade e a consistência das informações.
-
-```
-```
